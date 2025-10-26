@@ -1,0 +1,1043 @@
+/* Cards and Main Content Styles */
+
+.filter-sort-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.filter-controls {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+    align-items: center;
+    flex: 1;
+    min-width: 250px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.filter-group label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.filter-select {
+    min-width: 110px;
+    padding: 6px 10px;
+    font-size: 12px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.filter-select:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 8px rgba(116, 139, 117, 0.15);
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(116, 139, 117, 0.15);
+}
+
+.btn-reset-filters {
+    background-color: var(--color-light-gray);
+    color: var(--color-text);
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--color-border);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-reset-filters::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(116, 139, 117, 0.15);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+.btn-reset-filters:hover::before {
+    width: 200px;
+    height: 200px;
+}
+
+.btn-reset-filters:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 0 4px 12px rgba(116, 139, 117, 0.3), 0 0 16px rgba(116, 139, 117, 0.2);
+    transform: translateY(-1px);
+    border-color: var(--color-primary);
+}
+
+.btn-reset-filters:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.view-toggle {
+    display: flex;
+    gap: 4px;
+}
+
+.view-btn {
+    padding: 6px 10px;
+    background-color: var(--color-light-gray);
+    color: var(--color-text-muted);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.view-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(116, 139, 117, 0.15);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+.view-btn:hover::before {
+    width: 150px;
+    height: 150px;
+}
+
+.view-btn:hover {
+    background-color: var(--color-medium-gray);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.view-btn.active {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 0 4px 12px rgba(116, 139, 117, 0.4), 0 0 16px rgba(116, 139, 117, 0.3);
+    border-color: var(--color-primary);
+}
+
+.view-btn.active:hover {
+    box-shadow: 0 6px 16px rgba(116, 139, 117, 0.5), 0 0 20px rgba(116, 139, 117, 0.4);
+}
+
+/* Tools Container */
+.tools-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    min-height: calc(100vh - 300px);
+}
+
+.tools-container.list-view {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Tool Card */
+.tool-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: var(--spacing-md);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-primary), transparent);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.tool-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 20px rgba(116, 139, 817, 0.15);
+    transform: translateY(-3px);
+}
+
+.tool-card:hover::before {
+    opacity: 1;
+}
+
+/* List View Cards - Compact Single Row with Professional Alignment */
+.tool-card.list-view {
+    padding: 12px var(--spacing-md);
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-md);
+    justify-content: flex-start;
+    border-radius: 0;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: none;
+    margin-bottom: 0;
+    min-height: 52px;
+    display: grid;
+    /* name | status | qty | location | category | actions */
+    grid-template-columns: minmax(200px,3fr) 110px 80px minmax(260px,4fr) 120px auto;
+    align-items: center;
+}
+
+/* Right-align quantity numbers */
+.tool-card.list-view .card-content .card-info-row:nth-child(2) {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+/* Ensure status doesn't wrap and stays compact */
+.tool-card.list-view .status-badge {
+    white-space: nowrap;
+}
+
+/* Location column should truncate consistently */
+.tool-card.list-view .location-tag {
+    max-width: 100%;
+}
+
+.tool-card.list-view:last-child {
+    border-bottom: none;
+}
+
+.tool-card.list-view:hover {
+    background-color: rgba(116, 139, 117, 0.04);
+    border-color: var(--color-border);
+    box-shadow: none;
+    transform: none;
+}
+
+/* List view - Tool name (leftmost) */
+.tool-card.list-view .tool-card-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    min-width: 0;
+    width: 100%;
+    grid-column: 1;
+}
+
+.tool-card.list-view .tool-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+}
+
+/* Hide ONLY the header's action buttons in list view */
+.tool-card.list-view .tool-card-header .tool-card-actions {
+    display: none;
+}
+
+/* The card content becomes grid items */
+.tool-card.list-view .card-content {
+    display: contents;
+}
+
+/* Individual columns for list view */
+.tool-card.list-view .card-info-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    grid-column: auto;
+}
+
+.tool-card.list-view .card-info-row:nth-child(1){ grid-column:2; justify-content:center; }
+.tool-card.list-view .card-info-row:nth-child(2){ grid-column:3; justify-content:flex-end;text-align:right; }
+.tool-card.list-view .card-info-row:nth-child(3){ grid-column:4; }
+.tool-card.list-view .card-info-row:nth-child(4){ grid-column:5; }
+.tool-card.list-view .card-info-row:nth-child(5) { display: none; }
+
+.tool-card.list-view .card-label { display: none; }
+
+.tool-card.list-view .status-badge {
+    padding: 3px 8px;
+    font-size: 10px;
+    flex-shrink: 0;
+    min-width: fit-content;
+}
+
+.tool-card.list-view .quantity-display-sm {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-primary);
+    flex-shrink: 0;
+    min-width: fit-content;
+}
+
+.tool-card.list-view .location-tag {
+    font-size: 11px;
+    padding: 3px 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 110px;
+    flex-shrink: 0;
+}
+
+.tool-card.list-view .card-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.tool-card.list-view .maintenance-info { display: none; }
+
+/* Far-right actions container (grid last column) */
+.tool-card.list-view > .tool-card-actions {
+    grid-column: 6;
+    justify-self: end;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+/* Card Content */
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+/* List view card content uses display: contents - see line 239 for the rule */
+
+.card-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    gap: var(--spacing-sm);
+}
+
+.tool-card.list-view .card-info-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.card-label {
+    color: var(--color-text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+}
+
+.tool-card.list-view .card-label {
+    display: none;
+}
+
+.card-value {
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: 12px;
+}
+
+/* Status Badge */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 11px;
+    font-weight: 600;
+    width: fit-content;
+    transition: all var(--transition-fast);
+}
+
+.tool-card.list-view .status-badge {
+    padding: 3px 8px;
+    font-size: 10px;
+    flex-shrink: 0;
+}
+
+.status-badge.intact {
+    background-color: rgba(92, 184, 92, 0.1);
+    color: var(--color-intact);
+}
+
+.status-badge.repairable {
+    background-color: rgba(240, 173, 78, 0.1);
+    color: var(--color-repairable);
+}
+
+.status-badge.permanently-damaged {
+    background-color: rgba(217, 83, 79, 0.1);
+    color: var(--color-damaged);
+}
+
+.status-badge::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* Location Tag */
+.location-tag {
+    background-color: var(--color-light-gray);
+    color: var(--color-text-muted);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    display: inline-block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+}
+
+.tool-card.list-view .location-tag {
+    font-size: 10px;
+    padding: 3px 6px;
+}
+
+/* Quantity Display */
+.quantity-display {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1;
+}
+
+.quantity-display-sm {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.tool-card.list-view .quantity-display-sm {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+/* Maintenance Info */
+.maintenance-info {
+    background-color: rgba(116, 139, 117, 0.04);
+    padding: 6px 10px;
+    border-radius: 6px;
+    border-left: 2px solid var(--color-primary);
+    font-size: 11px;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tool-card.list-view .maintenance-info {
+    display: none;
+}
+
+.maintenance-info.overdue {
+    background-color: rgba(217, 83, 79, 0.05);
+    border-left-color: var(--color-damaged);
+}
+
+/* Pagination */
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background-color: var(--color-white);
+    border-top: 1px solid var(--color-border);
+    position: sticky;
+    bottom: 0;
+    z-index: 50;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.pagination-info {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.items-per-page {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.items-per-page label {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.items-per-page select {
+    padding: 4px 8px;
+    font-size: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background-color: var(--color-white);
+    cursor: pointer;
+}
+
+.pagination-controls {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+.pagination-btn {
+    padding: 8px 12px;
+    background-color: var(--color-light-gray);
+    color: var(--color-text);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.pagination-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(116, 139, 117, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+.pagination-btn:hover:not(:disabled)::before {
+    width: 150px;
+    height: 150px;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 0 4px 12px rgba(116, 139, 117, 0.4), 0 0 16px rgba(116, 139, 117, 0.3);
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+}
+
+.pagination-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-btn.active {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 0 4px 12px rgba(116, 139, 117, 0.4), 0 0 16px rgba(116, 139, 117, 0.3);
+    border-color: var(--color-primary);
+}
+
+.page-indicator {
+    font-size: 12px;
+    color: var(--color-text);
+    font-weight: 600;
+    min-width: 60px;
+    text-align: center;
+}
+
+/* Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    text-align: center;
+    min-height: 300px;
+    gap: var(--spacing-md);
+}
+
+.empty-state .material-icons {
+    font-size: 60px;
+    color: var(--color-light-gray);
+}
+
+.empty-state p {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.empty-state .btn-secondary {
+    margin-top: var(--spacing-md);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .tools-container {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: var(--spacing-md);
+    }
+
+    .filter-controls {
+        min-width: 150px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .tools-container {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        padding: var(--spacing-md);
+        gap: var(--spacing-md);
+    }
+
+    .filter-sort-bar {
+        padding: var(--spacing-md);
+    }
+
+    .filter-controls {
+        min-width: 100%;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .filter-group {
+        width: 100%;
+    }
+
+    .filter-select {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .filter-sort-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--spacing-md);
+        gap: var(--spacing-sm);
+    }
+
+    .filter-controls {
+        min-width: auto;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+
+    .filter-group {
+        width: 100%;
+    }
+
+    .filter-select {
+        width: 100%;
+        padding: 8px var(--spacing-sm);
+    }
+
+    .btn-reset-filters {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .view-toggle {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .tools-container {
+        grid-template-columns: repeat(2, 1fr);
+        padding: var(--spacing-md);
+        gap: var(--spacing-sm);
+    }
+
+    .tools-container.list-view {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .tool-card {
+        padding: var(--spacing-sm);
+    }
+
+    .tool-card.list-view {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-sm) var(--spacing-md);
+        min-height: auto;
+    }
+
+    .tool-card.list-view .card-content {
+        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .tool-card-header {
+        width: 100%;
+        flex-direction: row;
+        min-width: auto;
+    }
+
+    .card-content {
+        width: 100%;
+    }
+
+    .card-info-row {
+        justify-content: flex-start;
+        gap: var(--spacing-sm);
+    }
+
+    .card-label {
+        min-width: 50px;
+    }
+
+    .pagination-container {
+        flex-wrap: wrap;
+        padding: var(--spacing-md);
+        gap: var(--spacing-sm);
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagination-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
+    }
+
+    .pagination-controls {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-sort-bar {
+        padding: var(--spacing-sm);
+        gap: var(--spacing-xs);
+    }
+
+    .filter-controls {
+        gap: var(--spacing-xs);
+    }
+
+    .filter-group label {
+        font-size: 9px;
+    }
+
+    .filter-select {
+        font-size: 11px;
+        padding: 6px var(--spacing-xs);
+    }
+
+    .tools-container {
+        grid-template-columns: 1fr;
+        padding: var(--spacing-sm);
+        gap: var(--spacing-xs);
+    }
+
+    .tool-card {
+        padding: 10px;
+        gap: 6px;
+    }
+
+    .tool-card-title {
+        font-size: 13px;
+    }
+
+    .card-label {
+        font-size: 9px;
+        min-width: 45px;
+    }
+
+    .card-value {
+        font-size: 11px;
+    }
+
+    .tool-card-action-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 14px;
+    }
+
+    .tool-card-actions {
+        gap: 2px;
+    }
+
+    .status-badge {
+        font-size: 10px;
+        padding: 3px 6px;
+    }
+
+    .location-tag {
+        font-size: 10px;
+        padding: 3px 6px;
+    }
+
+    .empty-state .material-icons {
+        font-size: 50px;
+    }
+
+    .empty-state p {
+        font-size: 13px;
+    }
+
+    .pagination-container {
+        padding: var(--spacing-sm);
+        gap: var(--spacing-xs);
+    }
+
+    .pagination-btn {
+        padding: 6px 8px;
+        font-size: 11px;
+        min-width: 32px;
+    }
+
+    .pagination-info {
+        font-size: 11px;
+        flex: 1;
+        text-align: center;
+    }
+}
+
+@media (max-width: 1024px) {
+    .tool-card.list-view {
+        grid-template-columns: 120px 90px 80px 110px 1fr auto;
+    }
+
+    .tool-card.list-view .tool-card-title {
+        font-size: 12px;
+    }
+
+    .tool-card.list-view .card-info-row {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tool-card.list-view {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+        min-height: auto;
+        padding: var(--spacing-sm) var(--spacing-md);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tool-card.list-view:hover {
+        background-color: rgba(116, 139, 817, 0.03);
+    }
+
+    .tool-card.list-view .tool-card-header {
+        width: 100%;
+        grid-column: auto;
+    }
+
+    .tool-card.list-view .card-content {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        width: 100%;
+    }
+
+    .tool-card.list-view .card-info-row {
+        grid-column: auto;
+        font-size: 11px;
+    }
+
+    .tool-card.list-view .card-info-row:nth-child(4) {
+        grid-column: 1 / -1;
+    }
+
+    .tool-card.list-view > .tool-card-actions {
+        width: 100%;
+        justify-content: flex-end;
+        gap: 4px;
+    }
+    
+    /* Pagination mobile fixes */
+    .pagination-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--spacing-sm);
+    }
+
+    .pagination-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
+    }
+
+    .pagination-controls {
+        justify-content: center;
+    }
+}
+
+/* Tool Card - Grid View */
+.tool-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    flex: 1;
+}
+
+.tool-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0;
+    word-break: break-word;
+    line-height: 1.3;
+}
+
+.tool-card-actions {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.tool-card-action-btn {
+    padding: 6px;
+    background-color: rgba(116, 139, 117, 0.08);
+    color: var(--color-text-muted);
+    border-radius: 6px;
+    font-size: 16px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-card-action-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+.tool-card-action-btn:hover::before {
+    width: 80px;
+    height: 80px;
+}
+
+.tool-card-action-btn:hover {
+    background-color: var(--color-light-gray);
+    color: var(--color-text);
+    transform: scale(1.08);
+    border-color: var(--color-border);
+}
+
+.tool-card-action-btn.edit:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 0 4px 12px rgba(116, 139, 117, 0.4), 0 0 16px rgba(116, 139, 117, 0.3);
+    border-color: var(--color-primary);
+}
+
+.tool-card-action-btn.delete:hover {
+    background-color: var(--color-damaged);
+    color: var(--color-white);
+    box-shadow: 0 4px 12px rgba(217, 83, 79, 0.4), 0 0 16px rgba(217, 83, 79, 0.3);
+    border-color: var(--color-damaged);
+}
+
+.tool-card-action-btn:active {
+    transform: scale(0.95);
+}

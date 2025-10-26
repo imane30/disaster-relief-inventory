@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Relief Inventory</title>
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#748B75">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Relief Inv">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/colors.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/toolbar.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/modals.css">
+    <link rel="stylesheet" href="css/accessibility.css">
+    <link rel="stylesheet" href="css/pwa.css">
+</head>
+<body>
+    <!-- Toolbar -->
+    <header class="toolbar">
+        <div class="toolbar-left">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <span class="material-icons">menu</span>
+            </button>
+            <h1 class="app-title">Disaster Relief Inventory</h1>
+        </div>
+        <div class="toolbar-right">
+            <button class="btn-secondary btn-accessibility" id="accessibilityToggle" title="Large Touch Mode (for gloves)">
+                <span class="material-icons">accessibility_new</span>
+                <span>Large Mode</span>
+            </button>
+            <button class="btn-secondary btn-export" id="exportBtn">
+                <span class="material-icons">download</span>
+                <span>Export CSV</span>
+            </button>
+            <button class="btn-secondary btn-import" id="importBtn">
+                <span class="material-icons">upload_file</span>
+                <span>Import CSV</span>
+            </button>
+            <button class="btn-primary btn-add-tool" id="addToolBtn">
+                <span class="material-icons">add_circle</span>
+                <span>Add Tool</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Categories</h2>
+            <button class="sidebar-close" id="sidebarClose">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+
+        <div class="search-box">
+            <span class="material-icons">search</span>
+            <input type="text" placeholder="Search categories..." id="categorySearch">
+        </div>
+
+        <nav class="categories-list">
+            <!-- Categories will be populated by JavaScript -->
+        </nav>
+
+        <div class="sidebar-footer">
+            <p class="stats">
+                <span id="totalTools">0</span> Tools
+                <span id="damagedTools">0</span> Damaged
+            </p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Filter & Sort Bar -->
+        <div class="filter-sort-bar">
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="statusFilter">Status:</label>
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="intact">Intact</option>
+                        <option value="repairable">Can Be Repaired</option>
+                        <option value="permanently-damaged">Permanently Damaged</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="locationFilter">Location:</label>
+                    <select id="locationFilter" class="filter-select">
+                        <option value="">All Locations</option>
+                        <!-- Options populated by JavaScript -->
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sortBy">Sort by:</label>
+                    <select id="sortBy" class="filter-select">
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="quantity-high">Quantity (High-Low)</option>
+                        <option value="quantity-low">Quantity (Low-High)</option>
+                        <option value="recently-added">Recently Added</option>
+                    </select>
+                </div>
+
+                <button class="btn-secondary btn-reset-filters" id="resetFilters">
+                    <span class="material-icons">restart_alt</span>
+                    Reset
+                </button>
+            </div>
+
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="grid" id="gridViewBtn">
+                    <span class="material-icons">grid_view</span>
+                </button>
+                <button class="view-btn" data-view="list" id="listViewBtn">
+                    <span class="material-icons">list</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tools Grid -->
+        <div class="tools-container" id="toolsContainer">
+            <!-- Tool cards will be populated here -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-container" id="paginationContainer" style="display: none;">
+            <div class="pagination-info">
+                <span id="paginationInfo"></span>
+                <div class="items-per-page">
+                    <label for="itemsPerPage">Items per page:</label>
+                    <select id="itemsPerPage">
+                        <option value="12">12</option>
+                        <option value="24">24</option>
+                        <option value="48">48</option>
+                        <option value="96">96</option>
+                        <option value="all">All</option>
+                    </select>
+                </div>
+            </div>
+            <div class="pagination-controls">
+                <button class="pagination-btn" id="prevPageBtn">
+                    <span class="material-icons">chevron_left</span>
+                </button>
+                <div class="page-indicator" id="pageIndicator"></div>
+                <button class="pagination-btn" id="nextPageBtn">
+                    <span class="material-icons">chevron_right</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+            <span class="material-icons">inbox</span>
+            <p>No tools found</p>
+            <button class="btn-secondary" id="emptyStateAddBtn">Add Your First Tool</button>
+        </div>
+    </main>
+
+    <!-- Modal for Adding Tool -->
+    <div class="modal" id="addToolModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Tool</h2>
+                <button class="modal-close" id="modalClose">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+
+            <div class="modal-tabs">
+                <button class="modal-tab active" data-tab="manual">
+                    <span class="material-icons">edit</span>
+                    Manual Entry
+                </button>
+                <button class="modal-tab" data-tab="qr">
+                    <span class="material-icons">qr_code_2</span>
+                    Scan QR Code
+                </button>
+            </div>
+
+            <!-- Manual Entry Tab -->
+            <div class="modal-tab-content active" id="manualTab">
+                <form id="addToolForm">
+                    <div class="form-group">
+                        <label for="toolName">Tool Name *</label>
+                        <input type="text" id="toolName" required placeholder="e.g., First Aid Kit">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="toolQuantity">Quantity *</label>
+                            <input type="number" id="toolQuantity" required min="1" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="toolStatus">Status *</label>
+                            <select id="toolStatus" required>
+                                <option value="">Select Status</option>
+                                <option value="intact">Intact</option>
+                                <option value="repairable">Can Be Repaired</option>
+                                <option value="permanently-damaged">Permanently Damaged</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="toolLocation">Location *</label>
+                        <input type="text" id="toolLocation" required placeholder="e.g., Warehouse A, Shelf 3">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="toolCategory">Category *</label>
+                        <select id="toolCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="Medical">Medical Supplies</option>
+                            <option value="Tools">Tools</option>
+                            <option value="Water">Water & Sanitation</option>
+                            <option value="Food">Food & Nutrition</option>
+                            <option value="Shelter">Shelter & Bedding</option>
+                            <option value="Electronics">Electronics</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="toolMaintenance">Next Maintenance (Optional)</label>
+                        <input type="date" id="toolMaintenance">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="modalCancel">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Tool</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- QR Code Tab -->
+            <div class="modal-tab-content" id="qrTab">
+                <div class="qr-scanner">
+                    <div class="camera-placeholder" id="cameraPlaceholder">
+                        <span class="material-icons">camera_alt</span>
+                        <p>Camera Feed Will Appear Here</p>
+                    </div>
+                    <button class="btn-primary" id="startQRScan">
+                        <span class="material-icons">videocam</span>
+                        Start Camera
+                    </button>
+                    <p class="qr-hint">Point your camera at a QR code to scan tool information</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+    <!-- Import CSV Modal -->
+    <div class="modal" id="importModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Import CSV File</h2>
+                <button class="modal-close" id="importModalClose">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+
+            <div class="import-container">
+                <div class="file-drop-zone" id="fileDropZone">
+                    <span class="material-icons" style="font-size: 48px; color: var(--color-primary);">cloud_upload</span>
+                    <p style="margin: 16px 0 8px 0; font-weight: 600;">Drag and drop your CSV file here</p>
+                    <p style="font-size: 13px; color: var(--color-text-muted); margin-bottom: 16px;">or</p>
+                    <button class="btn-primary" id="selectFileBtn">
+                        <span class="material-icons">folder_open</span>
+                        Select File
+                    </button>
+                    <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
+                </div>
+
+                <div class="import-preview" id="importPreview" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <h3 style="margin: 0; font-size: 14px;">Preview</h3>
+                        <span id="previewCount" style="font-size: 13px; color: var(--color-text-muted);"></span>
+                    </div>
+                    <div class="preview-table-container" id="previewTableContainer"></div>
+                    <div class="form-actions" style="margin-top: 16px;">
+                        <button type="button" class="btn-secondary" id="importModalCancel">Cancel</button>
+                        <button type="button" class="btn-primary" id="confirmImportBtn">
+                            <span class="material-icons">check_circle</span>
+                            Import Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Tool Modal -->
+    <div class="modal" id="editToolModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Tool</h2>
+                <button class="modal-close" id="editModalClose">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+
+            <form id="editToolForm">
+                <div class="form-group">
+                    <label for="editToolName">Tool Name *</label>
+                    <input type="text" id="editToolName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editToolQuantity">Quantity *</label>
+                        <input type="number" id="editToolQuantity" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="editToolStatus">Status *</label>
+                        <select id="editToolStatus" required>
+                            <option value="intact">Intact</option>
+                            <option value="repairable">Can Be Repaired</option>
+                            <option value="permanently-damaged">Permanently Damaged</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editToolLocation">Location *</label>
+                    <input type="text" id="editToolLocation" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editToolMaintenance">Next Maintenance (Optional)</label>
+                    <input type="date" id="editToolMaintenance">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="editModalCancel">Cancel</button>
+                    <button type="button" class="btn-danger" id="deleteToolBtn">Delete Tool</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/import.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/pwa.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

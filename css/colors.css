@@ -1,0 +1,42 @@
+/* Color Scheme for Disaster Relief Inventory */
+
+:root {
+    /* Primary Colors */
+    --color-black: #0f0326;
+    --color-white: #ffffff;
+    --color-primary: #748b75;
+    
+    /* Extended Palette */
+    --color-light-gray: #f0f0f0;
+    --color-medium-gray: #e0e0e0;
+    --color-dark-gray: #999999;
+    
+    /* Status Colors */
+    --color-intact: #5cb85c;
+    --color-repairable: #f0ad4e;
+    --color-damaged: #d9534f;
+    
+    /* UI Colors */
+    --color-background: #f9f9f9;
+    --color-surface: #ffffff;
+    --color-border: #e5e5e5;
+    --color-text: #0f0326;
+    --color-text-muted: #666666;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(15, 3, 38, 0.08);
+    --shadow-md: 0 4px 12px rgba(15, 3, 38, 0.12);
+    --shadow-lg: 0 12px 32px rgba(15, 3, 38, 0.16);
+    
+    /* Transitions */
+    --transition-fast: 150ms ease-out;
+    --transition-normal: 250ms ease-out;
+    --transition-slow: 350ms ease-out;
+    
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+}

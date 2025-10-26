@@ -1,0 +1,508 @@
+/* Large Touch Mode for Glove Usage */
+
+/* When large touch mode is active */
+body.large-touch-mode {
+    /* Increase base font size */
+    font-size: 18px;
+}
+
+/* Toolbar buttons larger */
+body.large-touch-mode .toolbar {
+    height: 90px;
+}
+
+body.large-touch-mode .btn-primary,
+body.large-touch-mode .btn-secondary,
+body.large-touch-mode .btn-danger {
+    padding: 16px 24px;
+    font-size: 18px;
+    min-height: 56px;
+}
+
+body.large-touch-mode .btn-primary .material-icons,
+body.large-touch-mode .btn-secondary .material-icons,
+body.large-touch-mode .btn-danger .material-icons {
+    font-size: 28px;
+    height: 28px;
+    width: 28px;
+}
+
+body.large-touch-mode .app-title {
+    font-size: 24px;
+}
+
+/* Sidebar elements larger */
+body.large-touch-mode .category-item {
+    padding: 18px var(--spacing-md);
+    font-size: 18px;
+    min-height: 60px;
+}
+
+body.large-touch-mode .search-box input {
+    padding: 16px;
+    font-size: 18px;
+    min-height: 56px;
+}
+
+body.large-touch-mode .sidebar-toggle {
+    padding: 16px;
+    min-width: 56px;
+    min-height: 56px;
+}
+
+/* Filter controls larger */
+body.large-touch-mode .filter-select {
+    min-width: 150px;
+    padding: 12px 16px;
+    font-size: 16px;
+    min-height: 52px;
+}
+
+body.large-touch-mode .filter-group label {
+    font-size: 14px;
+}
+
+body.large-touch-mode .btn-reset-filters {
+    padding: 12px 16px;
+    font-size: 16px;
+    min-height: 52px;
+}
+
+body.large-touch-mode .view-btn {
+    padding: 12px 16px;
+    min-height: 52px;
+}
+
+body.large-touch-mode .view-btn .material-icons {
+    font-size: 28px;
+    height: 28px;
+    width: 28px;
+}
+
+/* Tool cards larger with more spacing */
+body.large-touch-mode .tools-container {
+    gap: 24px;
+    padding: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+body.large-touch-mode .tool-card {
+    padding: 24px;
+    gap: 16px;
+    min-height: 220px;
+}
+
+body.large-touch-mode .tool-card-title {
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+body.large-touch-mode .tool-card-action-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+}
+
+body.large-touch-mode .tool-card-action-btn .material-icons {
+    font-size: 24px;
+    height: 24px;
+    width: 24px;
+}
+
+body.large-touch-mode .tool-card-actions {
+    gap: 8px;
+}
+
+body.large-touch-mode .status-badge {
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+body.large-touch-mode .location-tag {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+body.large-touch-mode .card-info-row {
+    font-size: 15px;
+    gap: 12px;
+}
+
+body.large-touch-mode .card-label {
+    font-size: 13px;
+}
+
+body.large-touch-mode .card-value {
+    font-size: 15px;
+}
+
+body.large-touch-mode .quantity-display {
+    font-size: 28px;
+}
+
+/* List view adjustments */
+body.large-touch-mode .tool-card.list-view {
+    min-height: 72px;
+    padding: 16px 24px;
+    gap: 20px;
+    grid-template-columns: minmax(250px,3fr) 120px 100px minmax(280px,4fr) 140px auto;
+}
+
+body.large-touch-mode .tool-card.list-view .tool-card-title {
+    font-size: 16px;
+}
+
+body.large-touch-mode .tool-card.list-view .status-badge {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+body.large-touch-mode .tool-card.list-view .quantity-display-sm {
+    font-size: 15px;
+}
+
+body.large-touch-mode .tool-card.list-view .location-tag {
+    font-size: 13px;
+    padding: 6px 10px;
+}
+
+body.large-touch-mode .tool-card.list-view .card-value {
+    font-size: 14px;
+}
+
+/* Pagination larger */
+body.large-touch-mode .pagination-container {
+    padding: 24px;
+    gap: 20px;
+}
+
+body.large-touch-mode .pagination-btn {
+    padding: 14px 18px;
+    font-size: 16px;
+    min-width: 52px;
+    min-height: 52px;
+}
+
+body.large-touch-mode .pagination-btn .material-icons {
+    font-size: 24px;
+    height: 24px;
+    width: 24px;
+}
+
+body.large-touch-mode .pagination-info {
+    font-size: 15px;
+    gap: 20px;
+}
+
+body.large-touch-mode .items-per-page label {
+    font-size: 15px;
+}
+
+body.large-touch-mode .items-per-page select {
+    padding: 10px 14px;
+    font-size: 15px;
+    min-height: 48px;
+}
+
+body.large-touch-mode .page-indicator {
+    font-size: 15px;
+}
+
+/* Modal elements larger */
+body.large-touch-mode .modal-content {
+    max-width: 640px;
+}
+
+body.large-touch-mode .modal-header {
+    padding: 24px;
+}
+
+body.large-touch-mode .modal-header h2 {
+    font-size: 24px;
+}
+
+body.large-touch-mode .modal-close {
+    width: 48px;
+    height: 48px;
+}
+
+body.large-touch-mode .modal-close .material-icons {
+    font-size: 28px;
+}
+
+body.large-touch-mode .modal-body {
+    padding: 24px;
+}
+
+body.large-touch-mode .form-group label {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+body.large-touch-mode input,
+body.large-touch-mode select,
+body.large-touch-mode textarea {
+    padding: 16px 20px;
+    font-size: 18px;
+    min-height: 56px;
+}
+
+body.large-touch-mode .modal-tab {
+    padding: 16px 24px;
+    font-size: 16px;
+}
+
+body.large-touch-mode .form-actions {
+    gap: 16px;
+    margin-top: 24px;
+}
+
+/* Active state for accessibility button */
+body.large-touch-mode .btn-accessibility.active {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 0 4px 12px rgba(116, 139, 117, 0.4), 0 0 16px rgba(116, 139, 117, 0.3);
+    border-color: var(--color-primary);
+}
+
+/* Empty state larger */
+body.large-touch-mode .empty-state .material-icons {
+    font-size: 80px;
+}
+
+body.large-touch-mode .empty-state p {
+    font-size: 18px;
+}
+
+/* Ensure spacing between clickable elements */
+body.large-touch-mode .filter-controls {
+    gap: 16px;
+}
+
+body.large-touch-mode .filter-sort-bar {
+    padding: 20px 24px;
+}
+
+body.large-touch-mode .view-toggle {
+    gap: 8px;
+}
+
+/* Stats in sidebar */
+body.large-touch-mode .stats {
+    font-size: 16px;
+}
+
+body.large-touch-mode .category-badge {
+    font-size: 14px;
+    padding: 6px 12px;
+    min-width: 32px;
+}
+
+/* Responsive adjustments for large mode */
+@media (max-width: 768px) {
+    body.large-touch-mode .toolbar {
+        height: auto;
+        min-height: 80px;
+        flex-wrap: wrap;
+        padding: 12px;
+        gap: 8px;
+    }
+    
+    body.large-touch-mode .toolbar-left {
+        flex: 1 1 100%;
+        order: 1;
+    }
+    
+    body.large-touch-mode .toolbar-right {
+        flex: 1 1 100%;
+        order: 2;
+        justify-content: space-between;
+        gap: 8px;
+    }
+    
+    body.large-touch-mode .app-title {
+        font-size: 18px;
+    }
+    
+    body.large-touch-mode .btn-primary,
+    body.large-touch-mode .btn-secondary,
+    body.large-touch-mode .btn-danger {
+        padding: 12px 16px;
+        font-size: 15px;
+        min-height: 48px;
+        flex: 1;
+    }
+    
+    body.large-touch-mode .btn-primary .material-icons,
+    body.large-touch-mode .btn-secondary .material-icons {
+        font-size: 22px;
+        height: 22px;
+        width: 22px;
+    }
+    
+    /* Keep text visible on mobile in large mode */
+    body.large-touch-mode .btn-add-tool span:last-child,
+    body.large-touch-mode .btn-import span:last-child,
+    body.large-touch-mode .btn-export span:last-child,
+    body.large-touch-mode .btn-accessibility span:last-child {
+        display: none;
+    }
+    
+    /* Filters on mobile in large mode */
+    body.large-touch-mode .filter-sort-bar {
+        padding: 16px 12px;
+        gap: 12px;
+    }
+    
+    body.large-touch-mode .filter-controls {
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+    
+    body.large-touch-mode .filter-group {
+        width: 100%;
+    }
+    
+    body.large-touch-mode .filter-select {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+        font-size: 15px;
+    }
+    
+    body.large-touch-mode .view-toggle {
+        margin-top: 8px;
+    }
+    
+    body.large-touch-mode .view-btn {
+        padding: 10px 14px;
+        min-height: 48px;
+    }
+    
+    body.large-touch-mode .btn-reset-filters {
+        width: 100%;
+        justify-content: center;
+        min-height: 48px;
+        padding: 12px 16px;
+        font-size: 15px;
+    }
+    
+    /* Cards on mobile */
+    body.large-touch-mode .tool-card.list-view {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 16px;
+        gap: 12px;
+    }
+    
+    body.large-touch-mode .tools-container {
+        grid-template-columns: 1fr;
+        padding: 12px;
+        gap: 12px;
+    }
+    
+    body.large-touch-mode .tool-card {
+        padding: 16px;
+        min-height: auto;
+    }
+    
+    body.large-touch-mode .tool-card-title {
+        font-size: 16px;
+    }
+    
+    body.large-touch-mode .tool-card-action-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+    }
+    
+    /* Sidebar on mobile */
+    body.large-touch-mode .category-item {
+        padding: 16px 14px;
+        font-size: 16px;
+        min-height: 52px;
+    }
+    
+    body.large-touch-mode .sidebar-toggle {
+        padding: 14px;
+        min-width: 48px;
+        min-height: 48px;
+    }
+    
+    /* Pagination on mobile */
+    body.large-touch-mode .pagination-container {
+        padding: 16px 12px;
+        gap: 12px;
+    }
+    
+    body.large-touch-mode .pagination-info {
+        font-size: 13px;
+    }
+    
+    body.large-touch-mode .items-per-page select {
+        min-height: 42px;
+        font-size: 13px;
+    }
+    
+    body.large-touch-mode .pagination-btn {
+        padding: 10px 12px;
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    /* Hide large mode indicator on mobile */
+    body.large-touch-mode::before {
+        font-size: 11px;
+        padding: 6px 12px;
+        top: auto;
+        bottom: 60px;
+        right: 12px;
+    }
+}
+
+/* Increase minimum touch target size for all interactive elements */
+body.large-touch-mode button,
+body.large-touch-mode a,
+body.large-touch-mode input[type="checkbox"],
+body.large-touch-mode input[type="radio"] {
+    min-height: 48px;
+    min-width: 48px;
+}
+
+/* Visual indicator that large mode is active */
+body.large-touch-mode::before {
+    content: 'Large Touch Mode Active';
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(116, 139, 117, 0.3);
+    animation: slideInFromRight 0.5s ease-out;
+    pointer-events: none;
+}
+
+@keyframes slideInFromRight {
+    from {
+        transform: translateX(300px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Hide indicator on mobile to save space */
+@media (max-width: 768px) {
+    body.large-touch-mode::before {
+        display: none;
+    }
+}
+

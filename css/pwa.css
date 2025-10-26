@@ -1,0 +1,211 @@
+/* PWA Styles */
+
+/* Install Button */
+.pwa-install-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 2px 8px rgba(116, 139, 117, 0.2);
+    }
+    50% {
+        box-shadow: 0 4px 16px rgba(116, 139, 117, 0.4), 0 0 20px rgba(116, 139, 117, 0.3);
+    }
+}
+
+/* Offline Indicator */
+.offline-indicator {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background-color: #ff9800;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    transition: transform 0.3s ease;
+}
+
+.offline-indicator.visible {
+    transform: translateX(-50%) translateY(0);
+}
+
+.offline-indicator .material-icons {
+    font-size: 20px;
+}
+
+/* Update Banner */
+.update-banner {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--color-primary);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateX(-50%) translateY(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+.update-banner button {
+    padding: 8px 16px;
+    font-size: 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: none;
+    font-weight: 600;
+}
+
+.update-banner .btn-primary {
+    background-color: white;
+    color: var(--color-primary);
+}
+
+.update-banner .btn-primary:hover {
+    background-color: var(--color-light-gray);
+}
+
+.update-banner .btn-secondary {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+}
+
+.update-banner .btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* PWA Notifications */
+.pwa-notification {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 10000;
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+    max-width: 300px;
+}
+
+.pwa-notification.visible {
+    transform: translateX(0);
+}
+
+.pwa-notification.success {
+    background-color: #4caf50;
+}
+
+.pwa-notification.info {
+    background-color: #2196f3;
+}
+
+.pwa-notification.error {
+    background-color: #f44336;
+}
+
+/* Standalone mode adjustments */
+@media all and (display-mode: standalone) {
+    /* Add extra padding at top for notch/status bar */
+    .toolbar {
+        padding-top: env(safe-area-inset-top);
+    }
+    
+    body {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    
+    /* Hide install button when in standalone mode */
+    .pwa-install-btn {
+        display: none;
+    }
+}
+
+/* iOS specific styles */
+@supports (-webkit-touch-callout: none) {
+    .toolbar {
+        padding-top: max(var(--spacing-md), env(safe-area-inset-top));
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .offline-indicator {
+        bottom: 80px;
+        font-size: 12px;
+        padding: 10px 16px;
+    }
+    
+    .update-banner {
+        left: 10px;
+        right: 10px;
+        transform: translateX(0);
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .update-banner button {
+        width: 100%;
+    }
+    
+    .pwa-notification {
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+    
+    .pwa-install-btn span:last-child {
+        display: none;
+    }
+}
+
+/* Large touch mode */
+body.large-touch-mode .pwa-install-btn {
+    padding: 16px 24px;
+    font-size: 18px;
+    min-height: 56px;
+}
+
+body.large-touch-mode .offline-indicator {
+    padding: 14px 22px;
+    font-size: 16px;
+}
+
+body.large-touch-mode .pwa-notification {
+    padding: 16px 24px;
+    font-size: 16px;
+}
+
